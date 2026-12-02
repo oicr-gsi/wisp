@@ -1295,9 +1295,11 @@ COMMAND
 ```
         set -euo pipefail
 
-        mkdir -p primary/purple primary/amber primary/plots
+        mkdir -p primary/purple primary/amber primary/cobalt primary/sage primary/plots
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/purple/; done < ~{write_lines(purple_files)}
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/amber/; done < ~{write_lines(amber_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/cobalt/; done < ~{write_lines(cobalt_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/sage/; done < ~{write_lines(sage_files)}
 
         # The tools write plots into subdirectories, which the tasks archive so that their
         # outputs are files. Carried here so the plots are not simply discarded.

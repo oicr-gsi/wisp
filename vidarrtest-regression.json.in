@@ -311,7 +311,7 @@
             {
                 "metrics_calculate": "@CHECKOUT@/tests/calculate.sh",
                 "metrics_compare": "@CHECKOUT@/tests/compare.sh",
-                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.4.1/test01.metrics",
+                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.5.0/test01.metrics",
                 "type": "script"
             }
         ]
@@ -612,7 +612,7 @@
             {
                 "metrics_calculate": "@CHECKOUT@/tests/calculate.sh",
                 "metrics_compare": "@CHECKOUT@/tests/compare.sh",
-                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.4.1/test02.metrics",
+                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.5.0/test02.metrics",
                 "type": "script"
             }
         ]
@@ -886,7 +886,7 @@
             {
                 "metrics_calculate": "@CHECKOUT@/tests/calculate.sh",
                 "metrics_compare": "@CHECKOUT@/tests/compare.sh",
-                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.4.1/test03.metrics",
+                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.5.0/test03.metrics",
                 "type": "script"
             }
         ]
@@ -1230,7 +1230,7 @@
             {
                 "metrics_calculate": "@CHECKOUT@/tests/calculate.sh",
                 "metrics_compare": "@CHECKOUT@/tests/compare.sh",
-                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.4.1/test04.metrics",
+                "output_metrics": "/.mounts/labs/gsi/testdata/wisp/output_metrics/3.5.0/test04.metrics",
                 "type": "script"
             }
         ]

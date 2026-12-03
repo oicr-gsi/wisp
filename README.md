@@ -265,7 +265,7 @@ Parameter|Value|Default|Description
 Output | Type | Description | Labels
 ---|---|---|---
 `validation_log`|File|What the preflight checks read from the alignments and decided, including the sample ids and the platform in use.|vidarr_label: validation_log
-`primary_output`|File?|Primary-stage PURPLE and AMBER output with the tool plots, as the tarball a later PE run consumes. Named from the primary tumour sample id. WG and WG_PE only.|vidarr_label: primary_output
+`primary_output`|File?|Primary-stage PURPLE, AMBER, COBALT and SAGE output with the tool plots, as the tarball a later PE run consumes. Only PURPLE is read by a PE run; the rest is kept because it cannot be recomputed once the alignments are gone. Named from the primary tumour sample id. WG and WG_PE only.|vidarr_label: primary_output
 `primary_somatic_vcf`|File?|PURPLE somatic small-variant VCF for the primary tumour, the call set the longitudinal stage measures. Named from the primary tumour sample id. WG and WG_PE only.|vidarr_label: primary_somatic_vcf
 `primary_purity`|File?|PURPLE purity and ploidy fit for the primary tumour. WG and WG_PE only.|vidarr_label: primary_purity
 `primary_site_report`|File?|Per-filter breakdown of the primary's call set: how many sites survive each condition in turn, and how many remain usable for MRD. WG and WG_PE only.|vidarr_label: primary_site_report
@@ -1573,9 +1573,11 @@ COMMAND
 ```
         set -euo pipefail
 
-        mkdir -p primary/purple primary/amber primary/plots
+        mkdir -p primary/purple primary/amber primary/cobalt primary/sage primary/plots
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/purple/; done < ~{write_lines(purple_files)}
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/amber/; done < ~{write_lines(amber_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/cobalt/; done < ~{write_lines(cobalt_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/sage/; done < ~{write_lines(sage_files)}
 
         # The tools write plots into subdirectories, which the tasks archive so that their
         # outputs are files. Carried here so the plots are not simply discarded.

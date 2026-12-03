@@ -120,3 +120,9 @@ The archive carries the plot directories the primary stage wrote, and the engine
 files rather than directories, so the task that read those outputs failed to localize
 them. They are removed before the outputs are globbed; the archive still carries them and
 nothing downstream reads them.
+
+## [3.5.0] - 2026-12-02
+### Added
+- The primary archive carries the COBALT and SAGE output alongside PURPLE and AMBER. A
+PE run still reads only PURPLE; the rest is kept because none of it can be recomputed once
+the alignments it came from are deleted. Archives made before this are unaffected.

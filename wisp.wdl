@@ -409,6 +409,8 @@ workflow wisp {
                 purple_files = flatten([purple.purple_files,
                                         [pre_filtering.prefiltered_vcf, pre_filtering.prefiltered_tbi]]),
                 amber_files  = amber_primary.amber_files,
+                cobalt_files = cobalt_primary.cobalt_files,
+                sage_files   = sage_somatic.sage_files,
                 purple_plots = purple.purple_plots,
                 amber_plots  = amber_primary.amber_plots,
                 cobalt_plots = cobalt_primary.cobalt_plots
@@ -618,7 +620,7 @@ workflow wisp {
                 vidarr_label: "validation_log"
             },
             primary_output: {
-                description: "Primary-stage PURPLE and AMBER output with the tool plots, as the tarball a later PE run consumes. Named from the primary tumour sample id. WG and WG_PE only.",
+                description: "Primary-stage PURPLE, AMBER, COBALT and SAGE output with the tool plots, as the tarball a later PE run consumes. Only PURPLE is read by a PE run; the rest is kept because it cannot be recomputed once the alignments are gone. Named from the primary tumour sample id. WG and WG_PE only.",
                 vidarr_label: "primary_output"
             },
             primary_somatic_vcf: {
@@ -2763,12 +2765,15 @@ task pre_filtering {
 
 
 # Packs the primary-stage results a later longitudinal run needs, so that one primary can be
-# computed once and measured against many timepoints.
+# computed once and measured against many timepoints. A PE run reads only purple/; the other
+# directories are carried because they cannot be recomputed once the alignments are deleted.
 task pack_primary {
     input {
         String tumor_id
         Array[File] purple_files
         Array[File] amber_files
+        Array[File] cobalt_files
+        Array[File] sage_files
         File purple_plots
         File amber_plots
         File cobalt_plots
@@ -2784,7 +2789,9 @@ task pack_primary {
         amber_plots:  "AMBER plot directories, archived by the task that made them"
         cobalt_plots: "COBALT plot directories, archived by the task that made them"
         purple_files: "PURPLE output"
-        amber_files:  "AMBER output, carried so that a later run can add LOH evidence without recomputing the primary"
+        amber_files:  "AMBER output, carried for a later run that adds LOH evidence, which also needs the primary normal alignment"
+        cobalt_files: "COBALT output, carried so that it survives the alignments it was computed from"
+        sage_files:   "SAGE output, the call set before PURPLE rewrote it, carried for troubleshooting"
         jobMemory:    "Memory allocated to the job, in GB"
         cores:        "Number of CPUs allocated to the job"
         timeout:      "Maximum run time, in hours"
@@ -2794,9 +2801,11 @@ task pack_primary {
     command <<<
         set -euo pipefail
 
-        mkdir -p primary/purple primary/amber primary/plots
+        mkdir -p primary/purple primary/amber primary/cobalt primary/sage primary/plots
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/purple/; done < ~{write_lines(purple_files)}
         while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/amber/; done < ~{write_lines(amber_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/cobalt/; done < ~{write_lines(cobalt_files)}
+        while IFS= read -r f; do [ -n "${f}" ] || continue; ln -s "${f}" primary/sage/; done < ~{write_lines(sage_files)}
 
         # The tools write plots into subdirectories, which the tasks archive so that their
         # outputs are files. Carried here so the plots are not simply discarded.
